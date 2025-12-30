@@ -20,6 +20,22 @@ export default function App() {
     task => task.done && task.date === today
   );
 
+  const last7Days = [...Array(7)].map((_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    return d.toDateString();
+  });
+
+  const weeklySummary = last7Days.map(day => {
+    const count = tasks.filter(
+      t => t.done && t.date === day
+    ).length;
+
+    return { day, count };
+  });
+
+
+
 
   const addTask = () => {
     if (!title.trim()) return;
@@ -74,6 +90,17 @@ export default function App() {
             <li key={task.id}>{task.title}</li>
           ))}
         </ul>
+      </div>
+      <div>
+        <h3>Last 7 Days</h3>
+        <ul>
+          {weeklySummary.map(d => (
+            <li key={d.day}>
+              {d.day}: {d.count} done
+            </li>
+          ))}
+        </ul>
+
       </div>
     </div>
 
