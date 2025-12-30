@@ -37,24 +37,20 @@ export default function App() {
   };
 
   return (
-    <>
-      <h3>Today's Completed</h3>
-      <p>Count: {todayCompleted.length}</p>
+    <div style={{ padding: 20 }}>
 
-      <ul>
-        {todayCompleted.map(task => (
-          <li key={task.id}>{task.title}</li>
-        ))}
-      </ul>
-      <div style={{ padding: 20 }}>
+      <div>
         <h2>Daily Work Tracker</h2>
+        <p>Track what you finish today.</p>
 
         <input
           value={title}
           onChange={e => setTitle(e.target.value)}
           placeholder="What did you work on?"
         />
-        <button onClick={addTask}>Add</button>
+        <button onClick={addTask} disabled={!title.trim()}>
+          Add
+        </button>
 
         <ul>
           {tasks.map(task => (
@@ -69,7 +65,19 @@ export default function App() {
           ))}
         </ul>
       </div>
-    </>
+      <div>
+        <h3>Today's Completed</h3>
+        <p>Count: {todayCompleted.length}</p>
+
+        <ul>
+          {todayCompleted.map(task => (
+            <li key={task.id}>{task.title}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+
 
   );
 }
