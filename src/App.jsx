@@ -34,6 +34,19 @@ export default function App() {
     return { day, count };
   });
 
+  const copySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      alert("Summary copied!");
+    } catch {
+      alert(summaryText);
+    }
+  };
+
+  const summaryText =
+    todayCompleted.length === 0
+      ? "No tasks completed today."
+      : `Today I completed ${todayCompleted.length} task(s).`;
 
 
 
@@ -84,6 +97,9 @@ export default function App() {
       <div>
         <h3>Today's Completed</h3>
         <p>Count: {todayCompleted.length}</p>
+        <button onClick={copySummary}>
+          Copy Today's Summary
+        </button>
 
         <ul>
           {todayCompleted.map(task => (
