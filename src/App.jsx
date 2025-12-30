@@ -69,43 +69,53 @@ export default function App() {
     <div style={{ padding: 20 }}>
 
       <div>
-        <h2>Daily Work Tracker</h2>
-        <p>Track what you finish today.</p>
+        <h2>Daily Accomplishment Tracker</h2>
+<p>Track what you actually finish each day.</p>
 
         <input
           value={title}
           onChange={e => setTitle(e.target.value)}
-          placeholder="What did you work on?"
+          placeholder="What did you complete?"
+
         />
         <button onClick={addTask} disabled={!title.trim()}>
           Add
         </button>
 
-        <ul>
-          {tasks.map(task => (
-            <li key={task.id}>
-              <input
-                type="checkbox"
-                checked={task.done}
-                onChange={() => toggleTask(task.id)}
-              />
-              {task.title}
-            </li>
-          ))}
-        </ul>
+        {tasks.length === 0 ? (
+          <p>No tasks yet. Add what you worked on today.</p>
+        ) : (
+          <ul>
+            {tasks.map(task => (
+              <li key={task.id}>
+                <input
+                  type="checkbox"
+                  checked={task.done}
+                  onChange={() => toggleTask(task.id)}
+                />
+                {task.title}
+              </li>
+            ))}
+          </ul>
+        )}
+
       </div>
       <div>
         <h3>Today's Completed</h3>
-        <p>Count: {todayCompleted.length}</p>
-        <button onClick={copySummary}>
-          Copy Today's Summary
-        </button>
 
-        <ul>
-          {todayCompleted.map(task => (
-            <li key={task.id}>{task.title}</li>
-          ))}
-        </ul>
+        {todayCompleted.length === 0 ? (
+          <p>No completed tasks yet today.</p>
+        ) : (
+          <>
+            <p>Count: {todayCompleted.length}</p>
+            <ul>
+              {todayCompleted.map(task => (
+                <li key={task.id}>{task.title}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
       </div>
       <div>
         <h3>Last 7 Days</h3>
