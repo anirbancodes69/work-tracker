@@ -70,7 +70,7 @@ export default function App() {
 
       <div>
         <h2>Daily Accomplishment Tracker</h2>
-<p>Track what you actually finish each day.</p>
+        <p>Track what you actually finish each day.</p>
 
         <input
           value={title}
